@@ -19,39 +19,74 @@ export const metadata: Metadata = {
 const COPY = "px-5 md:pl-[clamp(20px,13.43vw,203px)] md:pr-[clamp(20px,12.17vw,184px)]";
 const BOX = "px-4 md:px-[clamp(16px,10.85vw,164px)]";
 
-/* Figma image-fill crops, expressed relative to each clip box. */
-const crops = {
-  vista: { width: "100.05%", height: "268.36%", left: "0%", top: "-103.0%" },
-  beach: { width: "154.89%", height: "232.06%", left: "-22.30%", top: "-114.57%" },
-};
+/*
+  Collage — Figma card 510:6984 (1184 x 830). Each photo keeps its Figma box in
+  card pixels (x, y, w, h); from md up they're placed by percentage inside a
+  1184:830 box, so the free-form layout scales without reflowing. Below md they
+  stack in a 2-column grid (talls paired, wides full width) via `mobile`.
+  `crop` is the Figma image-fill crop relative to the box; none = object-cover.
+*/
+const CARD = { w: 1184, h: 830 };
 
-function CroppedPhoto({
-  src,
-  alt,
-  crop,
-  ratio,
-  delay,
-}: {
+type CollagePhoto = {
   src: string;
   alt: string;
-  crop: { width: string; height: string; left: string; top: string };
-  ratio: string;
-  delay: number;
-}) {
-  return (
-    <Reveal delay={delay} className="relative w-full overflow-hidden bg-mat" style={{ aspectRatio: ratio }}>
-      {/* eslint-disable-next-line @next/next/no-img-element */}
-      <img
-        src={src}
-        alt={alt}
-        loading="lazy"
-        decoding="async"
-        className="absolute max-w-none transition-transform duration-[1.2s] ease-snap hover:scale-[1.03]"
-        style={crop}
-      />
-    </Reveal>
-  );
-}
+  box: { x: number; y: number; w: number; h: number };
+  crop?: { width: string; height: string; left: string; top: string };
+  framed: boolean;
+  mobile: string;
+};
+
+const collage: CollagePhoto[] = [
+  {
+    src: aboutImages.portrait,
+    alt: "Portrait of Kenny in a dark suit and patterned tie",
+    box: { x: 23, y: 26, w: 355, h: 500 },
+    framed: false,
+    mobile: "col-span-2 order-1",
+  },
+  {
+    src: aboutImages.vista,
+    alt: "Kenny with arms raised on a mountain lookout above the ocean and islands",
+    box: { x: 407, y: 19, w: 500, h: 338 },
+    crop: { width: "149.6%", height: "295.02%", left: "-25.8%", top: "-117.37%" },
+    framed: true,
+    mobile: "col-span-2 order-4",
+  },
+  {
+    src: aboutImages.sunset,
+    alt: "Silhouetted treetops under a sunset sky fading from orange to deep blue",
+    box: { x: 936, y: 19, w: 225, h: 338 },
+    framed: true,
+    mobile: "order-2",
+  },
+  {
+    src: aboutImages.trainWindows,
+    alt: "Looking out two train windows at a pastel sunset",
+    box: { x: 23, y: 553, w: 355, h: 249 },
+    crop: { width: "105.17%", height: "100.07%", left: "0%", top: "-0.04%" },
+    framed: true,
+    mobile: "col-span-2 order-5",
+  },
+  {
+    src: aboutImages.room,
+    alt: "A laptop open on a desk in a small room lit warm orange",
+    box: { x: 407, y: 381, w: 234, h: 421 },
+    crop: { width: "120%", height: "100%", left: "0%", top: "0%" },
+    framed: true,
+    mobile: "order-3",
+  },
+  {
+    src: aboutImages.summit,
+    alt: "Three friends on a rocky summit looking out over mountains and water",
+    box: { x: 666, y: 381, w: 495, h: 416 },
+    crop: { width: "112.13%", height: "100.06%", left: "-2.22%", top: "-0.03%" },
+    framed: true,
+    mobile: "col-span-2 order-6",
+  },
+];
+
+const pct = (value: number, of: number) => `${((value / of) * 100).toFixed(3)}%`;
 
 export default function AboutPage() {
   return (
@@ -118,40 +153,35 @@ export default function AboutPage() {
           <CaptionRule>A collage of photos about me</CaptionRule>
 
           <div className={`${BOX} mt-[clamp(48px,5.9vw,89px)]`}>
-            <div className="border border-line bg-card px-[clamp(12px,1.52vw,23px)] pb-[clamp(16px,1.72vw,26px)] pt-[clamp(16px,1.72vw,26px)]">
-              <div className="grid gap-[clamp(10px,1.24vw,18.7px)] md:grid-cols-[469.278fr_647fr]">
-                <Reveal className="relative aspect-[469.278/661.585] overflow-hidden bg-mat">
+            <div className="grid grid-cols-2 items-start gap-3 border border-line bg-card p-3 md:relative md:block md:aspect-[1184/830] md:p-0">
+              {collage.map((photo, i) => (
+                <Reveal
+                  key={photo.src}
+                  delay={i * 80}
+                  className={`relative overflow-hidden bg-mat ${photo.framed ? "border border-ink" : ""} ${photo.mobile} md:absolute md:order-none md:left-(--x) md:top-(--y) md:w-(--w)`}
+                  style={
+                    {
+                      "--x": pct(photo.box.x, CARD.w),
+                      "--y": pct(photo.box.y, CARD.h),
+                      "--w": pct(photo.box.w, CARD.w),
+                      aspectRatio: `${photo.box.w} / ${photo.box.h}`,
+                    } as React.CSSProperties
+                  }
+                >
                   {/* eslint-disable-next-line @next/next/no-img-element */}
                   <img
-                    src={aboutImages.portrait}
-                    alt="Portrait of Kenny in a dark suit and patterned tie"
-                    width={776}
-                    height={1094}
+                    src={photo.src}
+                    alt={photo.alt}
                     loading="lazy"
                     decoding="async"
-                    className="absolute inset-0 size-full object-cover transition-transform duration-[1.2s] ease-snap hover:scale-[1.03]"
+                    className={`absolute max-w-none transition-transform duration-[1.2s] ease-snap hover:scale-[1.03] ${photo.crop ? "" : "inset-0 size-full object-cover"}`}
+                    style={photo.crop}
                   />
                 </Reveal>
-                <div className="flex flex-col gap-[clamp(10px,1.18vw,17.9px)]">
-                  <CroppedPhoto
-                    src={aboutImages.vista}
-                    alt="Kenny with arms raised on a mountain lookout above the ocean and islands"
-                    crop={crops.vista}
-                    ratio="647 / 321.613"
-                    delay={120}
-                  />
-                  <CroppedPhoto
-                    src={aboutImages.beach}
-                    alt="A group of friends posing together on a wide sandy beach"
-                    crop={crops.beach}
-                    ratio="644 / 322.376"
-                    delay={220}
-                  />
-                </div>
-              </div>
+              ))}
             </div>
 
-            <p className="mt-[36px] font-pixel text-[clamp(17px,1.6vw,24px)] leading-[normal] text-copy">
+            <p className="mt-[23px] font-pixel text-[clamp(17px,1.6vw,24px)] leading-[normal] text-copy">
               Winter 2026 ~ Made w/ Figma and Next.js
             </p>
           </div>
