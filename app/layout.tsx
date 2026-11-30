@@ -44,13 +44,44 @@ const satoshi = localFont({
   preload: false,
 });
 
+const siteTitle = "Kenny Nguyen | Visual & Product Designer";
+const siteDescription =
+  "Visual and product designer based in Vancouver, BC, designing interactions with an emphasis on creative storytelling.";
+
+/*
+  Link previews (X, iMessage, Slack, LinkedIn...). Crawlers read these tags to
+  draw the card. metadataBase turns "/og.png" into an absolute https:// URL,
+  which crawlers require. public/og.png is a 1200x630 capture of the dark hero.
+  No child page sets its own openGraph/twitter, so every route inherits this.
+*/
 export const metadata: Metadata = {
+  metadataBase: new URL("https://kennynguyen27.ca"),
   title: {
-    default: "Kenny Nguyen | Visual & Product Designer",
+    default: siteTitle,
     template: "%s | Kenny Nguyen",
   },
-  description:
-    "Visual and product designer based in Vancouver, BC, designing interactions with an emphasis on creative storytelling.",
+  description: siteDescription,
+  openGraph: {
+    type: "website",
+    siteName: "Kenny Nguyen",
+    title: "Kenny Nguyen Portfolio",
+    description: siteDescription,
+    locale: "en_CA",
+    images: [
+      {
+        url: "/og.png",
+        width: 1200,
+        height: 630,
+        alt: "Kenny Nguyen's portfolio: Designing interactions with emphasis on creative storytelling",
+      },
+    ],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Kenny Nguyen Portfolio",
+    description: siteDescription,
+    images: ["/og.png"],
+  },
 };
 
 export const viewport: Viewport = {
