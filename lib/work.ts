@@ -41,11 +41,4 @@ export const workItems: WorkItem[] = [
       label: "Fuorisalone microsite intro: the Milano Design Week logo resolving over a courtyard",
     },
   },
-  {
-    id: "enactus-renovo",
-    title: ["Enactus-Renovo"],
-    meta: "Curricular-Coming soon",
-    tags: ["Brand design"],
-    description: "Rebranding of the Renovo organization",
-  },
 ];
