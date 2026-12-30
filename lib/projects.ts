@@ -4,7 +4,7 @@ export type ProjectLink = {
   primary?: boolean;
 };
 
-export type ProjectTemplate = "default" | "fuorisalone" | "sol";
+export type ProjectTemplate = "default" | "fuorisalone" | "sol" | "journeyhacks";
 
 export type Project = {
   id: string;
@@ -87,6 +87,26 @@ export const projects: Project[] = [
         href: "https://www.figma.com/make/41nk6eLAd5mQXfcBYmk1X6/Brain-Activity-Visualization-App",
       },
     ],
+  },
+  {
+    /* Placeholder: the case study isn't written yet. The page itself is
+       components/projects/JourneyHacksProject.tsx. */
+    id: "journeyhacks",
+    template: "journeyhacks",
+    eyebrow: "Case Study",
+    title: "JourneyHacks 2027",
+    lead: "Website design for JourneyHacks 2027, SFU Surge's hackathon.",
+    tags: ["Web Design", "Web Dev"],
+    role: "Designer",
+    timeline: "November 2026 - December 2026",
+    tools: "Figma, Svelte kit, Next.js",
+    type: "Case Study",
+    overview: [],
+    challenge: [],
+    process: [],
+    outcome: [],
+    gallery: [],
+    links: [],
   },
   {
     id: "pet-adoption",

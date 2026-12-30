@@ -1,0 +1,18 @@
+<svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="52.4728" height="52.4728" viewBox="0 0 52.4728 52.4728" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="Frame 70">
+<g id="Subtract" filter="url(#filter0_g_0_14)">
+<path d="M26.2364 52.2364C40.5958 52.2364 52.2364 40.5958 52.2364 26.2364C52.2364 11.877 40.5958 0.236395 26.2364 0.236395C11.877 0.236395 0.236395 11.877 0.236395 26.2364C0.236395 40.5958 11.877 52.2364 26.2364 52.2364ZM18.718 28.0958L27.8354 4.74378L34.871 16.7379L26.0193 22.9514L30.4508 28.4814L34.8819 34.0116L20.7836 44.8204L25.0734 30.4231L18.718 28.0958Z" fill-rule="evenodd" clip-rule="evenodd" fill="black"/>
+</g>
+</g>
+<defs>
+<filter id="filter0_g_0_14" x="0" y="0" width="52.4728" height="52.4728" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+<feFlood flood-opacity="0" result="BackgroundImageFix"/>
+<feBlend mode="normal" in="SourceGraphic" in2="BackgroundImageFix" result="shape"/>
+<feTurbulence type="fractalNoise" baseFrequency="0.99900001287460327 0.99900001287460327" numOctaves="3" seed="5359" />
+<feDisplacementMap in="shape" scale="0.47278979420661926" xChannelSelector="R" yChannelSelector="G" result="displacedImage" width="100%" height="100%" />
+<feMerge result="effect1_texture_0_14">
+<feMergeNode in="displacedImage"/>
+</feMerge>
+</filter>
+</defs>
+</svg>
