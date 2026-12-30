@@ -24,17 +24,17 @@ function applyTheme(theme: Theme) {
 
   Knob position and label follow html[data-theme] through the `dark:` variant,
   not React state: the head script in app/layout.tsx sets the saved theme
-  before first paint, so a dark-mode visitor never sees the knob or the label
-  start on "Light" and jump.
+  before first paint, so a visitor who chose light never sees the knob or the
+  label start on "Dark" (the default) and jump.
 */
 export default function ThemeToggle({ className = "" }: { className?: string }) {
-  const [theme, setTheme] = useState<Theme>("light");
+  const [theme, setTheme] = useState<Theme>("dark");
   const [ready, setReady] = useState(false);
 
   useEffect(() => {
     setTheme(document.documentElement.dataset.theme === "dark" ? "dark" : "light");
     /* Let the first paint settle before enabling the slide transition, so a
-       saved dark theme doesn't animate in on every page load. */
+       saved theme doesn't animate in on every page load. */
     const frame = requestAnimationFrame(() => setReady(true));
     return () => cancelAnimationFrame(frame);
   }, []);

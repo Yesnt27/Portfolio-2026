@@ -85,12 +85,12 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#f3f1ef",
+  themeColor: "#161616",
 };
 
 /*
-  Applies a saved theme before first paint so dark-mode visitors never see a
-  light flash. Light is the default, matching the Figma toggle's resting state.
+  Dark is the default (data-theme on <html> below). This applies a saved theme
+  before first paint, so visitors who chose light never see a dark flash.
 */
 const themeScript = `(function(){var d=document.documentElement;d.classList.add("js");try{var t=localStorage.getItem("theme");if(t==="dark"||t==="light")d.dataset.theme=t;}catch(e){}})();`;
 
@@ -102,7 +102,7 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      data-theme="light"
+      data-theme="dark"
       suppressHydrationWarning
       className={`${departure.variable} ${bogart.variable} ${geistMono.variable} ${satoshi.variable}`}
     >

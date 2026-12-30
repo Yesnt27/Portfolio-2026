@@ -63,7 +63,9 @@ design system, decisions already made, and fixes that must not be undone.
   "Light"/"Dark", lives **in the navbar** (home header beside the suit icons,
   under them on phones; inner pages inside the fixed `SiteHeader`). Knob
   position/label are driven by `dark:` classes so the pre-paint theme script
-  in `app/layout.tsx` gets them right on first frame.
+  in `app/layout.tsx` gets them right on first frame. **Dark is the default**
+  (`data-theme="dark"` on `<html>`); a visitor's saved choice wins. Figma
+  frames are drawn in light, so switch to light before comparing against them.
 
 ## Hard-won fixes — do not undo
 
