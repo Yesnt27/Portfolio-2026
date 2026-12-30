@@ -3,7 +3,9 @@
 import { useEffect, useRef, useState } from "react";
 
 type Part = { text: string; tone?: "amber" | "amber-soft" };
-type Line = { parts: Part[]; indent?: boolean; dim?: boolean; gapBefore?: number };
+/* `exec` names the two lines FooterLab.tsx really runs. */
+export type ExecLine = "check" | "iterate";
+type Line = { parts: Part[]; indent?: boolean; dim?: boolean; gapBefore?: number; exec?: ExecLine };
 
 /*
   The pseudo-code from the Figma footer (837:937, nodes around 837:1190), line
@@ -26,8 +28,8 @@ const LINES: Line[] = [
   { parts: [{ text: "Insight why = research(problem);" }], indent: true },
   { parts: [{ text: "Prototype draft = sketch(why);" }], indent: true },
   { parts: [{ text: "" }], indent: true },
-  { parts: [{ text: "while (!draft.feelsIntuitive()) {" }], indent: true },
-  { parts: [{ text: "draft = iterate(draft);" }], indent: true },
+  { parts: [{ text: "while (!draft.feelsIntuitive()) {" }], indent: true, exec: "check" },
+  { parts: [{ text: "draft = iterate(draft);" }], indent: true, exec: "iterate" },
   { parts: [{ text: "}" }], gapBefore: 5 },
 ];
 
@@ -36,10 +38,18 @@ const MS_PER_CHAR = 16;
 
 const toneClass = { amber: "text-amber", "amber-soft": "text-amber-soft" } as const;
 
-export default function FooterCode({ className = "" }: { className?: string }) {
+type FooterCodeProps = {
+  className?: string;
+  /* The line running right now: it lights up, with a ► in the margin. */
+  executing?: ExecLine | null;
+};
+
+export default function FooterCode({ className = "", executing = null }: FooterCodeProps) {
   const rootRef = useRef<HTMLDivElement>(null);
   const [typed, setTyped] = useState(TOTAL);
   const [running, setRunning] = useState(false);
+  /* Set once the loop is run: the typing jumps to the end and stays there. */
+  const skipped = useRef(false);
 
   useEffect(() => {
     const root = rootRef.current;
@@ -52,6 +62,7 @@ export default function FooterCode({ className = "" }: { className?: string }) {
     let start = 0;
 
     const step = (time: number) => {
+      if (skipped.current) return;
       if (!start) start = time;
       const next = Math.min(TOTAL, Math.floor((time - start) / MS_PER_CHAR));
       setTyped(next);
@@ -75,6 +86,15 @@ export default function FooterCode({ className = "" }: { className?: string }) {
       cancelAnimationFrame(frame);
     };
   }, []);
+
+  /* Running the loop before the code has finished typing would light up a
+     line that isn't there yet, so show the rest at once. */
+  useEffect(() => {
+    if (!executing) return;
+    skipped.current = true;
+    setTyped(TOTAL);
+    setRunning(false);
+  }, [executing]);
 
   const caret = (
     <span
@@ -105,12 +125,14 @@ export default function FooterCode({ className = "" }: { className?: string }) {
           /* The caret lives on the line being typed (or the last line once done). */
           const caretHere = typed >= lineStart && (typed <= lineStart + lineLength || (last && typed >= TOTAL));
           let offset = lineStart;
+          const live = line.exec !== undefined && line.exec === executing;
           return (
             <span
               key={index}
-              className={`block min-h-[15px] ${line.indent ? "pl-[40px]" : ""}`}
+              className={`relative block min-h-[15px] ${line.indent ? "pl-[40px]" : ""} ${live ? "text-amber-soft" : ""}`}
               style={line.gapBefore ? { marginTop: line.gapBefore } : undefined}
             >
+              {live && <span className="absolute left-[24px] text-amber">►</span>}
               {line.parts.map((part, partIndex) => {
                 const shown = Math.max(0, Math.min(part.text.length, typed - offset));
                 const partEnd = offset + part.text.length;

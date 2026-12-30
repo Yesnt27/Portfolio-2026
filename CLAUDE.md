@@ -60,6 +60,12 @@ design system, decisions already made, and fixes that must not be undone.
   scrollbar on purpose: footer reachable, reveals work). Each project's media
   is capped to the window height (`--work-chrome` in `home.css`) so a whole
   project always fits on screen.
+- **Footer loop** (`components/site/FooterLab.tsx`, not in Figma): the footer's
+  `while (!draft.feelsIntuitive())` code really runs on a small draft card.
+  Rules, passing ranges and card copy are data in `lib/draft.ts`; `ScrubRow.tsx`
+  is the draggable number. It sits in the gap between code and drawing, so the
+  frame's own positions don't move. The card's text grey is computed from the
+  contrast ratio (the one exception to "tokens, never raw greys").
 - **Layout**: every Figma frame is **1512px wide**. `fx(px)` in `lib/frame.ts`
   turns a Figma x-offset into a fluid length; `Indent x={…}` in
   `components/projects/case-parts.tsx` uses it. Content column on case
@@ -166,7 +172,6 @@ design system, decisions already made, and fixes that must not be undone.
   carries Fuorisalone's text.
 - Dark-mode toggle track is faint against the page — optional hairline border.
 - Home hero interaction ideas discussed: project card deck (suit motif),
-  darkroom "develop the dither" brush, Vancouver window, `iterate()`
-  mini-game, clickable "stone" ripple on the dither wave.
+  darkroom "develop the dither" brush, Vancouver window, clickable "stone" ripple on the dither wave.
 - Content/contact details live in `lib/site.ts`; the resume is
   `public/resume.pdf` (replace the file, keep the path).

@@ -1,4 +1,4 @@
-import FooterCode from "@/components/site/FooterCode";
+import FooterLab from "@/components/site/FooterLab";
 import LocalClock from "@/components/site/LocalClock";
 import SkyTrainDrawing from "@/components/site/SkyTrainDrawing";
 import SkyTrainScene from "@/components/site/SkyTrainScene";
@@ -7,7 +7,9 @@ import { activities, contactEmail, socialLinks } from "@/lib/site";
 /*
   Site footer, shared by every page (Figma 837:937, y=2548–3319).
   Left column at x=78: socials in a row, the pseudo-code 64px further in, then
-  the clock and "Say Hi!" at the bottom. Right column (x=897–1421): the
+  the clock and "Say Hi!" at the bottom. The playable draft beside the code
+  (FooterLab.tsx) isn't in the frame; it fills the gap the frame leaves
+  between the code and the drawing, so nothing else moves. Right column (x=897–1421): the
   SkyTrain drawing with the activity list under it. The fr ratios reproduce
   those columns at 1512 and scale them below it.
 */
@@ -36,7 +38,8 @@ export default function SiteFooter() {
             </ul>
           </nav>
 
-          <FooterCode className="lg:mt-[80px] lg:pl-[64px]" />
+          {/* The code, and the draft it iterates on. */}
+          <FooterLab className="lg:mt-[80px]" />
 
           {/* On phones this drops below the drawing (order), last on the page. */}
           <div className="max-lg:order-last lg:mt-auto">
