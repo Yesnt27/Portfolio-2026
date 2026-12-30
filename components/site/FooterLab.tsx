@@ -160,7 +160,7 @@ export default function FooterLab({ className = "" }: { className?: string }) {
        drawing. Down to 1280 the indent and the gap give way first, so the
        panel never gets narrower than its longest line (268px). */
     <div
-      className={`grid gap-y-[36px] lg:pr-[24px] lg:max-xl:pb-[56px] xl:grid-cols-[345px_minmax(268px,300px)] xl:gap-x-[clamp(36px,calc(37px+(100vw-1290px)*0.1622),73px)] xl:pl-[clamp(0px,calc((100vw-1290px)*0.2883),64px)] ${className}`}
+      className={`footer-lab grid gap-y-[36px] lg:pr-[24px] lg:max-xl:pb-[56px] xl:grid-cols-[345px_minmax(268px,300px)] xl:gap-x-[clamp(36px,calc(37px+(100vw-1290px)*0.1622),73px)] xl:pl-[clamp(0px,calc((100vw-1290px)*0.2883),64px)] ${className}`}
     >
       <FooterCode className="lg:max-xl:pl-[64px]" executing={phase === "step" ? "iterate" : phase} />
 

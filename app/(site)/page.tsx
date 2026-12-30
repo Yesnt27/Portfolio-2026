@@ -9,9 +9,10 @@ import "@/components/home/home.css";
 
 /*
   Home — Figma frame 837:937 (1512 x 3319).
-  Two columns split by a hairline at x=661. Left: who Kenny is, pinned to the
-  window. Right: the projects, scrolling past it with the page (home.css
-  explains the pinning and how each project is kept inside one window).
+  Two columns split by a hairline at x=661. Left: who Kenny is. Right: the
+  projects, in a panel that scrolls on its own while the rest of the screen
+  stays put (ProjectsPanel.tsx; the layout is in home.css). Past 1512px the
+  columns spread to the window's edges instead of centring.
 
   The frame starts the first project at y=264. Here its rule sits at y=118,
   just under the nav, so the first project is complete on a laptop's first
@@ -22,15 +23,15 @@ import "@/components/home/home.css";
 export default function HomePage() {
   return (
     <main id="main" className="relative overflow-x-clip">
-      <div className="relative mx-auto max-w-frame lg:grid lg:grid-cols-[43.72%_minmax(0,1fr)]">
+      <div className="home-shell relative">
         <span
           aria-hidden="true"
-          className="home-rail pointer-events-none absolute -top-[68px] bottom-0 left-[43.72%] w-px max-lg:hidden"
+          className="home-rail pointer-events-none absolute -top-[68px] bottom-0 left-(--intro-col) w-px max-lg:hidden"
         />
 
         <div>
           <div
-            className="home-intro px-5 pt-[28px] pb-[56px] lg:pt-[45px] lg:pr-0 lg:pb-[32px] lg:pl-(--intro-x)"
+            className="px-5 pt-[28px] pb-[56px] lg:pt-[45px] lg:pr-0 lg:pb-[32px] lg:pl-(--intro-x)"
             style={{ ["--intro-x" as string]: fx(78) }}
           >
             <header className="rise-in flex flex-col items-start gap-[17px] lg:flex-row lg:gap-0">
@@ -65,10 +66,10 @@ export default function HomePage() {
           </div>
         </div>
 
-        <div className="min-w-0">
+        <div className="home-projects min-w-0">
           {/* Theme switch beside the suit icons. On phones the pair moves to
               the top right, beside the name, with the switch underneath. */}
-          <div className="rise-in flex items-center justify-end gap-[clamp(16px,3.57vw,54px)] [--rise-delay:80ms] max-lg:absolute max-lg:top-[14px] max-lg:right-5 max-sm:flex-col-reverse max-sm:items-end max-sm:gap-[12px] lg:h-[118px] lg:pt-[25px] lg:pr-[clamp(20px,4.56vw,69px)]">
+          <div className="rise-in z-20 flex items-center justify-end gap-[clamp(16px,3.57vw,54px)] [--rise-delay:80ms] max-lg:absolute max-lg:top-[14px] max-lg:right-5 max-sm:flex-col-reverse max-sm:items-end max-sm:gap-[12px] lg:relative lg:h-[118px] lg:shrink-0 lg:pt-[25px] lg:pr-[clamp(20px,4.56vw,69px)]">
             <ThemeToggle />
             <SuitNav variant="icons" />
           </div>

@@ -16,7 +16,7 @@ import { activities, contactEmail, socialLinks } from "@/lib/site";
 export default function SiteFooter() {
   return (
     <footer className="relative overflow-hidden bg-night text-white" aria-labelledby="footer-heading">
-      <div className="mx-auto grid max-w-frame gap-y-14 pt-[clamp(48px,4.5vw,68px)] pb-[52px] pl-[clamp(20px,5.16vw,78px)] pr-[clamp(20px,6.02vw,91px)] lg:grid-cols-[minmax(0,819fr)_minmax(0,524fr)]">
+      <div className="footer-frame mx-auto grid max-w-frame gap-y-14 pt-[clamp(48px,4.5vw,68px)] pb-[52px] pl-[clamp(20px,5.16vw,78px)] pr-[clamp(20px,6.02vw,91px)] lg:grid-cols-[minmax(0,819fr)_minmax(0,524fr)]">
         <div className="contents lg:flex lg:min-h-[651px] lg:flex-col">
           <nav aria-label="Social links">
             <ul className="flex flex-wrap gap-x-[clamp(20px,1.98vw,30px)] gap-y-[13px] font-pixel text-[16.5px] leading-[normal]">

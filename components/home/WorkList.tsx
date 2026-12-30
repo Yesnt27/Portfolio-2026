@@ -1,5 +1,6 @@
 import Link from "next/link";
 import type { CSSProperties } from "react";
+import ProjectsPanel from "@/components/home/ProjectsPanel";
 import AutoVideo from "@/components/ui/AutoVideo";
 import Reveal from "@/components/ui/Reveal";
 import { fx } from "@/lib/frame";
@@ -45,8 +46,9 @@ function RowMedia({ media }: { media: WorkMedia }) {
     <div className="work-media relative w-full" style={{ aspectRatio: media.ratio }}>
       {media.mat === "sky" ? (
         <div className="work-media-fill work-mat-sky absolute inset-0 overflow-hidden rounded-[12px]">
-          {/* 701 x 352 window, 86px down the 793 x 438 card. */}
-          <div className="absolute left-[5.8%] top-[19.63%] aspect-[701/352] w-[88.4%] overflow-hidden rounded-t-[12px]">
+          {/* 701 x 352 window, 86px down the 793 x 438 card. Pinned to the
+              card's bottom, so no strip opens under it as the card grows. */}
+          <div className="absolute inset-x-[5.8%] top-[19.63%] bottom-0 overflow-hidden rounded-t-[12px]">
             <Preview media={media} />
           </div>
         </div>
@@ -61,7 +63,7 @@ function RowMedia({ media }: { media: WorkMedia }) {
 
 function RowText({ item }: { item: WorkItem }) {
   return (
-    <div className="flex flex-wrap items-start justify-between gap-x-6 gap-y-5">
+    <div className="flex flex-wrap items-start justify-between gap-x-6 gap-y-5 lg:flex-nowrap">
       <div className="min-w-0">
         <p className="font-pixel text-[clamp(16.5px,1.19vw,18px)] leading-[normal] text-copy">{item.meta}</p>
         <h3 className="mt-[8px] font-pixel text-[clamp(26px,1.984vw,30px)] leading-[normal] text-ink">
@@ -88,7 +90,7 @@ function RowText({ item }: { item: WorkItem }) {
           </p>
         )}
       </div>
-      <div className="flex flex-wrap gap-[13px] sm:flex-col">
+      <div className="flex flex-wrap gap-[13px] sm:flex-col lg:shrink-0">
         {item.tags.map((tag) => (
           <Tag key={tag}>{tag}</Tag>
         ))}
@@ -105,40 +107,46 @@ const column = {
 
 export default function WorkList() {
   return (
-    <section id="work" aria-labelledby="work-heading" className="scroll-mt-6 lg:scroll-mt-[118px]" style={column}>
+    <section aria-labelledby="work-heading" className="projects-section" style={column}>
       <h2 id="work-heading" className="sr-only">
         Work
       </h2>
 
-      <ul>
-        {workItems.map((item, index) => (
-          <li key={item.id} className="relative">
-            {/* Runs off the right of the window; <main> clips the overshoot. */}
-            <span
-              aria-hidden="true"
-              className="home-rule pointer-events-none absolute top-0 left-0 h-px w-screen lg:left-[calc(-1*var(--rule-x))]"
-            />
-            <Link
-              href={item.href}
-              aria-label={`${item.title.join(" ")}: ${item.description ?? "case study"}`}
-              className="group block px-5 pt-[24px] pb-[40px] [--media-grow:10px] lg:pt-[37px] lg:pr-[30px] lg:pb-[34px] lg:pl-(--media-x)"
-            >
-              <Reveal
-                as="p"
-                className="mb-[14px] font-pixel text-[16.5px] leading-[normal] tracking-[-0.07em] text-copy lg:absolute lg:top-[37px] lg:left-[calc(-1*var(--index-x))] lg:mb-0"
+      <ProjectsPanel>
+        {/* The #work link lands here, inside the panel, so it also winds the
+            panel back to the first project. */}
+        <ul id="work" className="scroll-mt-6 lg:scroll-mt-[118px]">
+          {workItems.map((item, index) => (
+            <li key={item.id} className="relative">
+              {/* The first rule is the panel's own top edge (ProjectsPanel). */}
+              {index > 0 && (
+                <span
+                  aria-hidden="true"
+                  className="home-rule pointer-events-none absolute top-0 right-0 left-0 h-px lg:left-[calc(-1*var(--rule-x))]"
+                />
+              )}
+              <Link
+                href={item.href}
+                aria-label={`${item.title.join(" ")}: ${item.description ?? "case study"}`}
+                className="group block px-5 pt-[24px] pb-[40px] [--media-grow:10px] lg:pt-[37px] lg:pr-[30px] lg:pb-[34px] lg:pl-(--media-x)"
               >
-                [{index + 1}]
-              </Reveal>
-              <Reveal>
-                <RowMedia media={item.media} />
-              </Reveal>
-              <Reveal className="mt-[20px]" delay={120}>
-                <RowText item={item} />
-              </Reveal>
-            </Link>
-          </li>
-        ))}
-      </ul>
+                <Reveal
+                  as="p"
+                  className="mb-[14px] font-pixel text-[16.5px] leading-[normal] tracking-[-0.07em] text-copy lg:absolute lg:top-[37px] lg:left-[calc(-1*var(--index-x))] lg:mb-0"
+                >
+                  [{index + 1}]
+                </Reveal>
+                <Reveal>
+                  <RowMedia media={item.media} />
+                </Reveal>
+                <Reveal className="mt-[20px]" delay={120}>
+                  <RowText item={item} />
+                </Reveal>
+              </Link>
+            </li>
+          ))}
+        </ul>
+      </ProjectsPanel>
     </section>
   );
 }

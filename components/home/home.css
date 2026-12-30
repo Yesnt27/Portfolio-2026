@@ -107,33 +107,110 @@
 /*
   Home layout (app/(site)/page.tsx, Figma 837:937).
 
-  From 1024px up the page is two columns. The intro is pinned to the window
-  and the projects scroll past it with the page itself, so there is one
-  scrollbar, the footer is always reachable and the scroll reveals work as
-  they do everywhere else. Windows shorter than the intro don't pin it, so
-  nothing in it can be cut off.
+  Columns: the frame's 661px (43.72%) for the intro. Past 1512px there is no
+  centred frame: the intro keeps to the left edge, the projects run to the
+  right one, and a quarter of the extra width goes to the intro's column so
+  the images get the rest.
 */
-@media (min-width: 1024px) and (min-height: 640px) {
-  .home-intro {
-    position: sticky;
-    top: 0;
+.home-shell {
+  --intro-col: 43.72%;
+}
+
+@media (min-width: 1513px) {
+  .home-shell {
+    --intro-col: calc(661px + (100vw - 1512px) * 0.25);
+  }
+}
+
+@media (min-width: 1024px) {
+  .home-shell {
+    display: grid;
+    grid-template-columns: var(--intro-col) minmax(0, 1fr);
+  }
+
+  /*
+    Every project fits inside the panel: its media may only be as tall as the
+    window minus the nav (118px) and the row's own text and spacing (262px at
+    most). At the frame's size (1512 x ~860) that never kicks in and the media
+    keeps its Figma ratio; on shorter laptops it gives up height, not width,
+    so the column edges stay lined up.
+  */
+  .work-media {
+    max-height: max(240px, calc(100svh - 380px));
   }
 }
 
 /*
-  Every project fits inside one window: the media may only be as tall as the
-  window minus the row's own text and spacing (--work-chrome). At the
-  frame's size (1512 x ~860) that never kicks in and the media keeps its
-  Figma ratio; on shorter laptops it gives up height, not width, so the
-  column edges stay lined up.
+  The landing page as one screen, with only the projects scrolling
+  (components/home/ProjectsPanel.tsx). Windows shorter than the intro stay an
+  ordinary page, so nothing in it can be cut off.
 */
-.work-media {
-  --work-chrome: 356px;
+@media (min-width: 1024px) and (min-height: 640px) {
+  .home-projects {
+    display: flex;
+    flex-direction: column;
+    height: 100svh;
+  }
+
+  .projects-section,
+  .projects-window {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    min-height: 0;
+  }
+
+  /* Reaches left past the hairline, so the [n] labels and the rules, which
+     hang out there, aren't cut off by the panel's edge. */
+  .projects-panel {
+    flex: 1;
+    min-height: 0;
+    margin-left: calc(-1 * var(--rule-x));
+    padding-left: var(--rule-x);
+    overflow-x: hidden;
+    overflow-y: auto;
+    scrollbar-width: none;
+  }
+
+  /* Set by ProjectsPanel while the footer is up. "hidden" keeps the panel's
+     position but passes the wheel to the page. */
+  .projects-panel[data-held] {
+    overflow-y: hidden;
+  }
+
+  .projects-panel::-webkit-scrollbar {
+    display: none;
+  }
+
+  .projects-panel:focus-visible {
+    outline-offset: -3px;
+  }
 }
 
-@media (min-width: 1024px) {
-  .work-media {
-    max-height: max(240px, calc(100svh - var(--work-chrome)));
+@media not all and (min-width: 1024px) and (min-height: 640px) {
+  .projects-thumb {
+    display: none;
+  }
+}
+
+/*
+  The footer is shared and centred on the 1512px frame everywhere else. Under
+  the wide landing page it follows the same edges: socials and code left,
+  drawing right (growing to 640px), the playable draft midway between them.
+*/
+@media (min-width: 1513px) {
+  body:has(.home-shell) .footer-frame {
+    max-width: none;
+    grid-template-columns: minmax(0, 1fr) min(34.66vw, 640px);
+  }
+
+  body:has(.home-shell) .footer-lab {
+    grid-template-columns: 345px minmax(0, 1fr);
+  }
+
+  body:has(.home-shell) .footer-lab > section {
+    justify-self: center;
+    width: 300px;
   }
 }
 

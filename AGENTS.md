@@ -55,11 +55,16 @@ design system, decisions already made, and fixes that must not be undone.
   pseudo-code `while (!draft.feelsIntuitive())`); square blend cursor
   (`BlendCursor.tsx`, mix-blend difference); live Vancouver clock; text
   selection = ink block + paper text.
-- **Home** (`app/(site)/page.tsx`, `components/home/`): two columns from 1024px.
-  The intro is `position: sticky`, the projects scroll with the page (one
-  scrollbar on purpose: footer reachable, reveals work). Each project's media
-  is capped to the window height (`--work-chrome` in `home.css`) so a whole
-  project always fits on screen.
+- **Home** (`app/(site)/page.tsx`, `components/home/`): two columns from 1024px,
+  exactly one screen tall. Only the projects scroll, in their own panel
+  (`ProjectsPanel.tsx`); at the last one the browser hands the scroll to the
+  page and the footer comes up (so no `overscroll-behavior` there). Scrolling
+  back up lowers the footer first (`data-held`), then the projects. Pointer
+  elsewhere scrolls the page. The panel's scrollbar is hidden; the bright
+  segment on the hairline replaces it. Each project's media is capped to the
+  panel height in `home.css` so a whole project always fits. **Past 1512px
+  the home page and its footer spread to the window's edges** (Kenny's call);
+  every other page stays centred on 1512.
 - **Footer loop** (`components/site/FooterLab.tsx`, not in Figma): the footer's
   `while (!draft.feelsIntuitive())` code really runs on a small draft card.
   Rules, passing ranges and card copy are data in `lib/draft.ts`; `ScrubRow.tsx`

@@ -119,6 +119,7 @@ export default function BlendCursor() {
     };
     const onLeave = () => cursor.toggleAttribute("data-visible", false);
     // Scrolling moves content under a still pointer; re-check what's there.
+    // Listened to in the capture phase: a panel's scroll doesn't bubble.
     const onScroll = () => classify(document.elementFromPoint(x, y));
     const onDown = (event: PointerEvent) => {
       if (event.pointerType === "mouse") cursor.toggleAttribute("data-down", true);
@@ -128,7 +129,7 @@ export default function BlendCursor() {
     window.addEventListener("pointermove", onMove, { passive: true });
     window.addEventListener("pointerdown", onDown, { passive: true });
     window.addEventListener("pointerup", onUp, { passive: true });
-    window.addEventListener("scroll", onScroll, { passive: true });
+    window.addEventListener("scroll", onScroll, { passive: true, capture: true });
     window.addEventListener("blur", onLeave);
     root.addEventListener("pointerleave", onLeave);
 
@@ -137,7 +138,7 @@ export default function BlendCursor() {
       window.removeEventListener("pointermove", onMove);
       window.removeEventListener("pointerdown", onDown);
       window.removeEventListener("pointerup", onUp);
-      window.removeEventListener("scroll", onScroll);
+      window.removeEventListener("scroll", onScroll, { capture: true });
       window.removeEventListener("blur", onLeave);
       root.removeEventListener("pointerleave", onLeave);
       root.classList.remove("has-blend-cursor");
