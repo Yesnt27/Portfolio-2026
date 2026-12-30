@@ -64,10 +64,9 @@ export const workItems: WorkItem[] = [
     tags: ["Web Dev"],
     href: "/projects/journeyhacks",
     media: {
-      /* Cut from the Figma frame's own video export (860 x 432), so it is only
-         sharp enough for this card, not for the case-study hero. */
+      /* The first 11s of the site recording, at 2x the card's window. */
       sources: [
-        { src: "/images/journeyhacks/landing-card.av1.mp4", type: 'video/mp4; codecs="av01.0.04M.08"' },
+        { src: "/images/journeyhacks/landing-card.av1.mp4", type: 'video/mp4; codecs="av01.0.05M.08"' },
         { src: "/images/journeyhacks/landing-card.mp4", type: "video/mp4" },
       ],
       poster: "/images/journeyhacks/landing-card.webp",

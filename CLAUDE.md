@@ -123,6 +123,10 @@ design system, decisions already made, and fixes that must not be undone.
 - Videos: AV1 first + H.264 fallback + WebP poster, played by
   `components/ui/AutoVideo.tsx` (plays only on screen; reduced-motion shows a
   play button). AV1 `type` uses the stream level, e.g. `av01.0.04M.08`.
+- **JourneyHacks recording** (`public/images/journeyhacks/demo-video*`): cropped
+  from a full-screen capture to the site only (no tabs, bookmarks, taskbar),
+  and the browser's link preview at 45–51s is painted out. Do the same for any
+  new screen recording.
 - **Glowy Soul** (Sol page, "planet 1" slot, `components/projects/GlowySoul.tsx`):
   video holds only the soft globs (`public/images/sol/glowy-soul*.mp4`,
   ~95 KB AV1); rings are SVG/CSS (centre 373,360, radii 346/286/220, bright
@@ -159,8 +163,7 @@ design system, decisions already made, and fixes that must not be undone.
   Sol clip); "View the pitch video" / "View the final prototype" links were
   removed per the new design; card 2 copy repeats "Be pragmatic!".
 - JourneyHacks page: four `coming soon_` sections to write, Key Learnings still
-  carries Fuorisalone's text, hero is a still until the original recording
-  is added.
+  carries Fuorisalone's text.
 - Dark-mode toggle track is faint against the page — optional hairline border.
 - Home hero interaction ideas discussed: project card deck (suit motif),
   darkroom "develop the dither" brush, Vancouver window, `iterate()`

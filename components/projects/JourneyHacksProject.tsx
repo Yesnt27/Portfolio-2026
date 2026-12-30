@@ -1,5 +1,6 @@
 import { CaseShell, Indent, LearningCard, MetaGrid, NextProject, TocSection } from "@/components/projects/case-parts";
 import SiteHeader from "@/components/site/SiteHeader";
+import AutoVideo from "@/components/ui/AutoVideo";
 import type { Project } from "@/lib/projects";
 import { solImages } from "@/lib/sol-images";
 
@@ -38,19 +39,18 @@ export default function JourneyHacksProject({ project }: { project: Project }) {
     <>
       <SiteHeader active="projects" compact />
       <main id="main">
-        {/* The frame plays a screen recording here (814:3810). This is its
-            opening shot: the only copy of the clip in the repo is the small
-            one on the home card, too soft for this width. With the original
-            recording, swap this for <CaseHero>. */}
-        <figure className="relative mx-auto aspect-[1514/760] w-full max-w-[1716px] overflow-hidden">
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img
-            src={`${img}/landing.webp`}
-            alt="JourneyHacks 2027 landing page: “Chase for the stars at JourneyHacks”, applications open December 11th, 2026"
-            width={3004}
-            height={1508}
-            fetchPriority="high"
-            className="size-full object-cover"
+        {/* The recording fills the frame's 1514 x 760 box with no border, so
+            this is not <CaseHero> (1512 x 965, white rules). */}
+        <figure className="relative mx-auto aspect-[1514/760] w-full max-w-[1716px] overflow-hidden bg-black">
+          <AutoVideo
+            eager
+            sources={[
+              { src: `${img}/demo-video.av1.mp4`, type: 'video/mp4; codecs="av01.0.08M.08"' },
+              { src: `${img}/demo-video.mp4`, type: "video/mp4" },
+            ]}
+            poster={`${img}/demo-video-poster.webp`}
+            label="JourneyHacks 2027 website: scrolling from the landing page through the schedule, FAQ and apply sections"
+            className="absolute inset-0 size-full object-cover"
           />
         </figure>
 
