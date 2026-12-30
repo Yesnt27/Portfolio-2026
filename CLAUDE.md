@@ -17,14 +17,16 @@ design system, decisions already made, and fixes that must not be undone.
 ## Stack and commands
 
 - Next.js 15 (App Router) · React 19 · TypeScript · Tailwind CSS v4
-  (`@theme` tokens in `app/globals.css`) · three.js (ASCII TV) ·
+  (`@theme` tokens in `app/globals.css`) · three.js (ASCII TV, unused since
+  the 837:937 home) ·
   `@vercel/analytics`. Deployed on **Vercel from `main`**.
 - `npm run dev` · `npx tsc --noEmit` (type check) · `npx next build`
   (run before every push to main).
 - ESLint has **no config file** in the repo (`eslint` errors out); the type
   check + production build are the code checks.
 - Pages: `/` (`app/(site)/page.tsx`), `/about`, `/sandbox`,
-  `/projects/[id]` (sol, fuorisalone; templates in `lib/project-templates.tsx`).
+  `/projects/[id]` (sol, fuorisalone, journeyhacks = placeholder; templates in
+  `lib/project-templates.tsx`).
 
 ## Design language (keep new work inside it)
 
@@ -34,24 +36,30 @@ design system, decisions already made, and fixes that must not be undone.
 - **Colour tokens** (`app/globals.css`, light / dark via `html[data-theme]`):
   `paper` #f3f1ef bg · `ink` #000 · `copy` #4e4e4e (body text + section
   headings) · `muted` #969696 (labels) · `faint` #d4d4d4 · `card` #d9d9d9 ·
-  `card-soft` #e8e8e8 · `line` #4e4e4e · `amber` #ffb81d (footer only).
+  `card-soft` #e8e8e8 · `line` #4e4e4e · `amber` #ffb81d (footer only) ·
+  `tag` #d9d9d9 (project tags, same in both themes, with `night` text).
   Use tokens, never raw greys; `dark:` follows the site toggle, not the OS.
 - **Type**: `font-pixel` Departure Mono (nav, labels, UI; crispest at 11/16.5/
   22px) · `font-serif` Bogart (**trial** files — needs a licence before
   launch) for titles/headings · `font-mono` Geist Mono 16.5px body ·
-  `font-sans` Satoshi for a few call-outs.
+  `font-sans` Satoshi for a few call-outs · `font-display` Cabinet Grotesk
+  (home title + intro only; Fontshare files, don't subset or convert).
 - **Text colour rule** (Sol and Fuorisalone match): page title `text-ink`;
   section headings Bogart 24px `text-copy`; "Key Learnings" heading
   `text-ink`; body copy `text-copy`; meta labels `text-muted`.
   Give each element exactly **one** colour class (build from a colour-free base
   like `const type = "font-serif text-[24px] leading-[normal]"`); conflicting
   Tailwind classes resolve by stylesheet order, not class order.
-- **Motifs**: card-suit nav ♥ ♣ ♦ ✦ (`components/site/SuitNav.tsx`, data in
+- **Motifs**: card-suit nav ♥ ♣ ♦ ♠ (`components/site/SuitNav.tsx`, data in
   `lib/site.ts`); terminal touches (blinking caret, `coming soon_`, footer
   pseudo-code `while (!draft.feelsIntuitive())`); square blend cursor
   (`BlendCursor.tsx`, mix-blend difference); live Vancouver clock; text
-  selection = ink block + paper text (the home "Kenny is a designer"
-  highlight is a `<mark>` styled the same way).
+  selection = ink block + paper text.
+- **Home** (`app/(site)/page.tsx`, `components/home/`): two columns from 1024px.
+  The intro is `position: sticky`, the projects scroll with the page (one
+  scrollbar on purpose: footer reachable, reveals work). Each project's media
+  is capped to the window height (`--work-chrome` in `home.css`) so a whole
+  project always fits on screen.
 - **Layout**: every Figma frame is **1512px wide**. `fx(px)` in `lib/frame.ts`
   turns a Figma x-offset into a fluid length; `Indent x={…}` in
   `components/projects/case-parts.tsx` uses it. Content column on case
@@ -65,7 +73,8 @@ design system, decisions already made, and fixes that must not be undone.
   position/label are driven by `dark:` classes so the pre-paint theme script
   in `app/layout.tsx` gets them right on first frame. **Dark is the default**
   (`data-theme="dark"` on `<html>`); a visitor's saved choice wins. Figma
-  frames are drawn in light, so switch to light before comparing against them.
+  frames are drawn in light (except home 837:937, dark), so match the theme
+  before comparing against them.
 
 ## Hard-won fixes — do not undo
 
@@ -83,15 +92,16 @@ design system, decisions already made, and fixes that must not be undone.
    experimental HTML-in-Canvas API, so it renders nothing for real visitors.
    Don't install it; the SVG/CSS dither above reproduces the Figma shader
    (Bayer 16×16, 4 levels, brightness 65).
-4. **Phones**: check new home-page elements at 390px. Known open issue: the
-   ASCII TV wrapper (`--tv-bleed`) makes the home page wider than the window
-   (1841px at 1512, 413px on a 390 phone) — Kenny's call whether to fix.
+4. **Phones**: check new home-page elements at 390px. The old
+   ASCII TV overflow is gone with the 837:937 home; keep `scrollWidth` equal
+   to the window.
 
 ## Figma → code workflow
 
-- Files: portfolio `gp7T0cPbPep5VLlx1dSNk0` (home 483:143, about 493:5454,
+- Files: portfolio `gp7T0cPbPep5VLlx1dSNk0` (home **837:937** (current;
+  old 483:143), about 493:5454,
   sandbox 645:2308 / 510:6986, Sol **689:2028** (current; old 571:90),
-  Fuorisalone 515:157, footer drawing 633:895 / 709:151); FIGBUILD
+  Fuorisalone 515:157, JourneyHacks 814:3638, footer in 837:937); FIGBUILD
   `XOF3vZcw61IU5BZuwAiJrb` (Glowy Soul 245:152).
 - Load the `figma:figma-design-to-code` skill before `get_design_context`.
   The environment allows `www.figma.com` so asset URLs can be downloaded.
@@ -148,6 +158,9 @@ design system, decisions already made, and fixes that must not be undone.
 - Sol page: next-project card plays the Fuorisalone preview (design showed a
   Sol clip); "View the pitch video" / "View the final prototype" links were
   removed per the new design; card 2 copy repeats "Be pragmatic!".
+- JourneyHacks page: four `coming soon_` sections to write, Key Learnings still
+  carries Fuorisalone's text, hero is a still until the original recording
+  is added.
 - Dark-mode toggle track is faint against the page — optional hairline border.
 - Home hero interaction ideas discussed: project card deck (suit motif),
   darkroom "develop the dither" brush, Vancouver window, `iterate()`
