@@ -54,11 +54,11 @@ export default function LocalClock({ variant, className = "" }: LocalClockProps)
   }
 
   return (
-    <p className={`flex flex-col items-end font-pixel text-[clamp(24px,2.3vw,35px)] leading-[normal] ${className}`}>
-      <time dateTime={iso} className="text-amber-soft tabular-nums">
+    <p className={`font-pixel text-[24px] leading-[normal] text-amber-soft ${className}`}>
+      <span className="sr-only">Vancouver time: </span>
+      <time dateTime={iso} className="tabular-nums">
         {time}
       </time>
-      <span className="text-amber">Vancouver (PCT)</span>
     </p>
   );
 }

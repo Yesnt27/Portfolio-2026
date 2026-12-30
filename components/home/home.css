@@ -105,24 +105,75 @@
 }
 
 /*
-  Work rows: hovering a project's image grows it from its centre outward
-  until it meets the row's hairlines (--row-pad, the 26px gap between media
-  and lines). It keeps its 12px corners (WorkList.tsx) while it grows.
-  Only the visible layer's inset animates; the .work-media box keeps its
-  size, so nothing else in the row moves. The video inside is object-cover,
-  so it scales up with the layer.
+  Home layout (app/(site)/page.tsx, Figma 837:937).
+
+  From 1024px up the page is two columns. The intro is pinned to the window
+  and the projects scroll past it with the page itself, so there is one
+  scrollbar, the footer is always reachable and the scroll reveals work as
+  they do everywhere else. Windows shorter than the intro don't pin it, so
+  nothing in it can be cut off.
+*/
+@media (min-width: 1024px) and (min-height: 640px) {
+  .home-intro {
+    position: sticky;
+    top: 0;
+  }
+}
+
+/*
+  Every project fits inside one window: the media may only be as tall as the
+  window minus the row's own text and spacing (--work-chrome). At the
+  frame's size (1512 x ~860) that never kicks in and the media keeps its
+  Figma ratio; on shorter laptops it gives up height, not width, so the
+  column edges stay lined up.
+*/
+.work-media {
+  --work-chrome: 356px;
+}
+
+@media (min-width: 1024px) {
+  .work-media {
+    max-height: max(240px, calc(100svh - var(--work-chrome)));
+  }
+}
+
+/* Hairlines. The rail fades at both ends; the rules fade in from the left. */
+.home-rail {
+  background: linear-gradient(
+    180deg,
+    transparent 0%,
+    var(--color-ink) 37.5%,
+    var(--color-ink) 64.4%,
+    transparent 100%
+  );
+}
+
+.home-rule {
+  background: linear-gradient(90deg, transparent 0, var(--color-ink) 436px);
+}
+
+/* JourneyHacks card: the site's own sky, behind its landing page (837:1192). */
+.work-mat-sky {
+  background: linear-gradient(0deg, #e8e8e8 0%, #7bb1ef 76.442%, #0274f7 97.115%);
+}
+
+/*
+  Hovering a project grows its media a little from the centre outward. Only
+  the visible layer's inset animates; the .work-media box keeps its size, so
+  nothing else in the row moves. The video inside is object-cover, so it
+  scales up with the layer.
 */
 .work-media-fill {
   transition: inset 0.6s var(--ease-snap);
 }
 
 @media (hover: hover) {
-  .work-media:hover .work-media-fill {
-    inset: calc(-1 * var(--row-pad, 26px));
+  .group:hover .work-media-fill {
+    inset: calc(-1 * var(--media-grow, 0px));
   }
 }
 
-/* Keyboard parity: tabbing onto a row opens its image the same way. */
+/* Keyboard parity: tabbing onto a project opens its media the same way. */
 .group:focus-visible .work-media-fill {
-  inset: calc(-1 * var(--row-pad, 26px));
+  inset: calc(-1 * var(--media-grow, 0px));
 }

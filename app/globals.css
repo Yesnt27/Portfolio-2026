@@ -26,6 +26,7 @@
   --color-line-strong: #363636;
   --color-mat: #ffffff;
   --color-night: #1a1a1a;
+  --color-tag: #d9d9d9; /* project tags: the same light chip in both themes */
   --color-amber: #ffb81d;
   --color-amber-soft: #ffda8c;
 
@@ -33,6 +34,8 @@
   --font-mono: var(--font-geist-mono), ui-monospace, monospace;
   --font-serif: var(--font-bogart), Georgia, serif;
   --font-sans: var(--font-satoshi), system-ui, sans-serif;
+  /* Home title and intro (Figma 837:937). */
+  --font-display: var(--font-cabinet), var(--font-satoshi), system-ui, sans-serif;
 
   --container-frame: 1512px;
 

@@ -44,6 +44,18 @@ const satoshi = localFont({
   preload: false,
 });
 
+/* Home title and intro. Fontshare files exactly as supplied: the ITF Free Font
+   License (fonts/CabinetGrotesk-LICENSE.txt) allows self-hosting but not
+   subsetting or converting them. */
+const cabinet = localFont({
+  src: [
+    { path: "../fonts/CabinetGrotesk-Medium.woff2", weight: "500", style: "normal" },
+    { path: "../fonts/CabinetGrotesk-Bold.woff2", weight: "700", style: "normal" },
+  ],
+  variable: "--font-cabinet",
+  display: "swap",
+});
+
 const siteTitle = "Kenny Nguyen | Visual & Product Designer";
 const siteDescription =
   "Visual and product designer based in Vancouver, BC, designing interactions with an emphasis on creative storytelling.";
@@ -104,7 +116,7 @@ export default function RootLayout({
       lang="en"
       data-theme="dark"
       suppressHydrationWarning
-      className={`${departure.variable} ${bogart.variable} ${geistMono.variable} ${satoshi.variable}`}
+      className={`${departure.variable} ${bogart.variable} ${geistMono.variable} ${satoshi.variable} ${cabinet.variable}`}
     >
       <head>
         <script dangerouslySetInnerHTML={{ __html: themeScript }} />

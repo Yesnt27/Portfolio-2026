@@ -6,27 +6,29 @@ type Part = { text: string; tone?: "amber" | "amber-soft" };
 type Line = { parts: Part[]; indent?: boolean; dim?: boolean; gapBefore?: number };
 
 /*
-  The pseudo-code from the Figma footer (e.g. nodes 633:1549–633:1565), line
-  for line. "Dim" lines are the 58%-opacity block; indented lines sit 40px in,
-  matching the frame (braces at x=345, body at x=385).
+  The pseudo-code from the Figma footer (837:937, nodes around 837:1190), line
+  for line: 12px on a 15px line. "Dim" lines are the 58%-opacity block;
+  indented lines sit 40px in (braces at x=142, body at x=182). `gapBefore` is
+  the frame's extra space above a line; negative where a brace tucks up under
+  the line before it.
 */
 const LINES: Line[] = [
   { parts: [{ text: "enum ", tone: "amber" }, { text: "Activity", tone: "amber-soft" }], dim: true },
-  { parts: [{ text: "{" }], gapBefore: 12 },
-  { parts: [{ text: "Designing in Figma" }], indent: true, dim: true },
+  { parts: [{ text: "{" }], gapBefore: 17 },
+  { parts: [{ text: "Designing in Figma" }], indent: true, dim: true, gapBefore: 6 },
   { parts: [{ text: "time = null;" }], indent: true, dim: true },
   { parts: [{ text: "" }], indent: true },
   { parts: [{ text: "final String time;" }], indent: true, dim: true },
   { parts: [{ text: "Activity(String time) this.time = time;" }], indent: true, dim: true },
-  { parts: [{ text: "}" }] },
-  { parts: [{ text: "@Override" }], indent: true, gapBefore: 32 },
+  { parts: [{ text: "}" }], gapBefore: -6 },
+  { parts: [{ text: "@Override" }], indent: true, gapBefore: 2 },
   { parts: [{ text: "public Product design(Product product) {" }], indent: true },
   { parts: [{ text: "Insight why = research(problem);" }], indent: true },
   { parts: [{ text: "Prototype draft = sketch(why);" }], indent: true },
   { parts: [{ text: "" }], indent: true },
   { parts: [{ text: "while (!draft.feelsIntuitive()) {" }], indent: true },
   { parts: [{ text: "draft = iterate(draft);" }], indent: true },
-  { parts: [{ text: "}" }] },
+  { parts: [{ text: "}" }], gapBefore: 5 },
 ];
 
 const TOTAL = LINES.reduce((sum, line) => sum + line.parts.reduce((s, p) => s + p.text.length, 0) + 1, 0);
@@ -93,7 +95,7 @@ export default function FooterCode({ className = "" }: { className?: string }) {
       </p>
       <pre
         aria-hidden="true"
-        className="font-pixel text-[clamp(12px,1.1vw,16.5px)] leading-[1.27] text-white"
+        className="font-pixel text-[12px] leading-[15px] text-white"
       >
         {LINES.map((line, index) => {
           const lineStart = cursor;
@@ -106,7 +108,7 @@ export default function FooterCode({ className = "" }: { className?: string }) {
           return (
             <span
               key={index}
-              className={`block min-h-[1.27em] ${line.indent ? "pl-[2.4em]" : ""}`}
+              className={`block min-h-[15px] ${line.indent ? "pl-[40px]" : ""}`}
               style={line.gapBefore ? { marginTop: line.gapBefore } : undefined}
             >
               {line.parts.map((part, partIndex) => {
