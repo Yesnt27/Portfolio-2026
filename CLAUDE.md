@@ -63,8 +63,9 @@ design system, decisions already made, and fixes that must not be undone.
   elsewhere scrolls the page. The panel's scrollbar is hidden; the bright
   segment on the hairline replaces it. Each project's media is capped to the
   panel height in `home.css` so a whole project always fits. **Past 1512px
-  the home page and its footer spread to the window's edges** (Kenny's call);
-  every other page stays centred on 1512.
+  the home page and its footer spread to the window's edges** (Kenny's call).
+  On case studies only the contents rail does (34px from the left edge,
+  `CaseShell`); everything else stays centred on 1512.
 - **Footer loop** (`components/site/FooterLab.tsx`, not in Figma): the footer's
   `while (!draft.feelsIntuitive())` code really runs on a small draft card.
   Rules, passing ranges and card copy are data in `lib/draft.ts`; `ScrubRow.tsx`

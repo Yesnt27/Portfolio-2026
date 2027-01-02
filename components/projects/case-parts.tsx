@@ -29,14 +29,18 @@ export function CaseHero({
   );
 }
 
-/* Content area with the sticky contents rail in the left margin (xl and up). */
+/*
+  Content area with the sticky contents rail in the left margin (xl and up).
+  The rail hangs off the window, not the 1512 frame, so on wide screens it
+  stays 34px from the left edge while the content keeps its centred column.
+*/
 export function CaseShell({ toc, children }: { toc: TocItem[]; children: ReactNode }) {
   return (
-    <div className="relative mx-auto max-w-frame">
+    <div className="relative">
       <aside className="pointer-events-none absolute inset-y-0 left-0 hidden w-[200px] xl:block">
         <CaseToc items={toc} className="pointer-events-auto sticky top-[118px] ml-[34px] mt-[38px]" />
       </aside>
-      {children}
+      <div className="mx-auto max-w-frame">{children}</div>
     </div>
   );
 }
