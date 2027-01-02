@@ -20,6 +20,10 @@ type SiteHeaderProps = {
   the spacer below keeps its full height, so shrinking the bar on scroll never
   shifts the page underneath it.
 
+  The bar spans the window instead of centring on the 1512 frame: past 1512px
+  the name and nav keep their frame insets (62px, 51px) from the window's
+  edges, like the home page and the case studies' contents rail.
+
   No backdrop-filter on the scrolled bar: blurring what's behind it makes the
   GPU re-read the full-screen dither canvas (which redraws while scrolling)
   on every frame. On some Windows GPU drivers that read goes stale and the
@@ -47,7 +51,7 @@ export default function SiteHeader({ active, compact = false, showToggle = true 
         }`}
       >
         <div
-          className={`mx-auto flex max-w-frame items-center justify-between pl-[clamp(20px,4.1vw,62px)] pr-[clamp(20px,3.4vw,51px)] transition-[height] duration-500 ease-snap ${
+          className={`flex items-center justify-between pl-[clamp(20px,4.1vw,62px)] pr-[clamp(20px,3.4vw,51px)] transition-[height] duration-500 ease-snap ${
             tight ? "h-[76px]" : "h-[126px]"
           }`}
         >
